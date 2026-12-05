@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Create a guest or host account and submit your ID for verification.">
+<meta name="theme-color" content="#1f4d3a">
+<title>Register | Online Accommodation Booking</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="split">
+<aside class="brand">
+    <a class="logo" href="index.html">Online Accommodation Booking</a>
+    <svg viewBox="0 0 200 150" role="img" aria-labelledby="art"><title id="art">Illustration of a house with a key</title><path d="M20 75 100 15l80 60v65H20z" fill="#2c6a50"/><path d="M10 78 100 8l90 70" fill="none" stroke="#d9962b" stroke-width="8" stroke-linecap="round"/><rect x="80" y="90" width="40" height="50" rx="4" fill="#163a2b"/><circle cx="112" cy="116" r="3" fill="#d9962b"/><rect x="40" y="85" width="28" height="24" rx="3" fill="#cfe0d6"/><rect x="132" y="85" width="28" height="24" rx="3" fill="#cfe0d6"/></svg>
+    <p>Registration takes two minutes. The administrator checks your ID before you can book or list a house.</p>
+</aside>
+
+<main class="panel">
+    <section class="card" aria-labelledby="t">
+    <header><h1 id="t">Create your account</h1>
+        <label class="hint">Form completed <progress id="prog" max="100" value="0"></progress></label>
+    </header>
+
+    <form id="f" novalidate autocomplete="on">
+        <fieldset>
+        <legend>Account type</legend>
+        <div class="seg">
+            <label><input type="radio" name="role" value="guest" checked> Guest (I want to rent)</label>
+            <label><input type="radio" name="role" value="host"> Host (I own a house)</label>
+        </div>
+        </fieldset>
+
+        <fieldset>
+        <legend>Personal information</legend>
+        <label>Full name
+            <input name="name" required minlength="3" maxlength="60" pattern="[A-Za-z\u1200-\u137F .'\-]+" autocomplete="name" placeholder="Selam Tesfaye">
+            <span class="err" data-for="name"></span></label>
+        <div class="row two">
+            <label>Phone number
+            <input type="tel" name="phone" required pattern="(\+251|0)[79][0-9]{8}" inputmode="tel" autocomplete="tel" placeholder="0911223344" title="Ethiopian mobile, e.g. 0911223344 or +251911223344">
+            <span class="err" data-for="phone"></span></label>
+            <label>Email
+            <input type="email" name="email" required maxlength="80" autocomplete="email" placeholder="name@example.com">
+            <span class="err" data-for="email"></span></label>
+        </div>
+        <label id="addrBox" hidden>Contact address (hosts)
+            <input name="address" maxlength="120" list="areas" placeholder="Start typing a sub-city">
+            <datalist id="areas"><option value="Bole"><option value="Yeka"><option value="Kirkos"><option value="Arada"><option value="Lideta"><option value="Nifas Silk-Lafto"><option value="Kolfe Keranio"><option value="Gulele"><option value="Akaki Kality"><option value="Addis Ketema"></datalist>
+            <span class="err" data-for="address"></span></label>
+        </fieldset>
+
+        <fieldset>
+        <legend>Password</legend>
+        <label>Password
+            <input type="password" name="pass" id="pass" required minlength="8" maxlength="64" autocomplete="new-password" pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,}" title="At least 8 characters with a letter and a number">
+            <span class="err" data-for="pass"></span></label>
+        <label class="hint">Strength <meter id="meter" min="0" max="4" low="2" high="3" optimum="4" value="0"></meter></label>
+        <label>Confirm password
+            <input type="password" name="pass2" required autocomplete="new-password">
+            <span class="err" data-for="pass2"></span></label>
+        </fieldset>
+
+        <fieldset>
+        <legend>Identification</legend>
+        <div class="row two">
+            <label>ID type
+            <input name="idType" required list="idTypes" placeholder="Choose or type">
+            <datalist id="idTypes"><option value="National ID (Fayda)"><option value="Kebele ID"><option value="Passport"><option value="Driving licence"></datalist>
+            <span class="err" data-for="idType"></span></label>
+            <label>ID number
+            <input name="idNumber" required minlength="5" maxlength="20" pattern="[A-Za-z0-9\-\/]+" autocomplete="off">
+            <span class="err" data-for="idNumber"></span></label>
+        </div>
+        <label>ID photo
+            <input type="file" name="idPhoto" id="photo" required accept="image/jpeg,image/png" capture="environment">
+            <span class="hint">JPG or PNG, up to 5 MB. Make sure the number and your photo are readable.</span>
+            <span class="err" data-for="idPhoto"></span></label>
+        <figure id="prev" hidden><img id="img" alt="Preview of your ID photo"><figcaption>Preview of your ID photo</figcaption></figure>
+        </fieldset>
+
+        <label class="choice"><input type="checkbox" name="terms" required> I confirm my details are true and agree to share my ID with the administrator for verification.</label>
+        <span class="err" data-for="terms"></span>
+        <p class="err" id="formErr" role="alert"></p>
+        <button class="btn" type="submit">Create account</button>
+        <p>Already registered? <a href="signin.html">Sign in</a></p>
+    </form>
+    </section>
+</main>
+</div>
+
+<dialog id="done" aria-labelledby="dt">
+<h2 id="dt">Registration received</h2>
+<p>Your ID is now <mark>pending</mark> verification. The administrator will approve or reject it, and you can sign in meanwhile. Guests cannot send booking requests until the ID is approved.</p>
+<p>Submitted <time id="when"></time>.</p>
+<a class="btn" href="signin.html">Go to sign in</a>
+</dialog>
+<output id="toast" class="toast" role="status" aria-live="polite"></output>
+</body>
+</html>

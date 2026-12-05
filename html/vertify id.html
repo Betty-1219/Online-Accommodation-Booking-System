@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Administrator page for approving or rejecting submitted ID details.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f4d3a">
+<title>Verify IDs | Administrator</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="top">
+<a class="logo" href="verify-id.html">Online Accommodation Booking | Administrator</a>
+<nav aria-label="Administrator">
+    <a href="verify-id.html" aria-current="page">Verify IDs</a>
+</nav>
+<span>Signed in as <strong id="who"></strong> <button class="btn" id="out" type="button">Sign out</button></span>
+</header>
+
+<main class="wrap">
+<section aria-labelledby="h">
+    <h1 id="h">Verify user IDs</h1>
+    <p class="hint">Check the ID number and photo, then approve or reject. Guests with an unapproved ID cannot send booking requests.</p>
+</section>
+
+<section class="stats" aria-label="Summary">
+    <article class="stat"><b id="nP">0</b>Pending</article>
+    <article class="stat"><b id="nA">0</b>Approved</article>
+    <article class="stat"><b id="nR">0</b>Rejected</article>
+    <article class="stat">Checked so far
+    <meter id="mt" min="0" max="100" value="0"></meter>
+    <progress id="pg" max="100" value="0" aria-label="Share of IDs reviewed"></progress></article>
+</section>
+
+<form class="tools" role="search" onsubmit="return false">
+    <label>Search name, email or ID number
+    <input type="search" id="q" placeholder="Search" autocomplete="off"></label>
+    <label>Status
+    <select id="st">
+        <option value="pending" selected>Pending</option>
+        <option value="all">All</option>
+        <optgroup label="Reviewed"><option value="approved">Approved</option><option value="rejected">Rejected</option></optgroup>
+    </select></label>
+    <label>Role
+    <select id="rl"><option value="all">All</option><option value="guest">Guests</option><option value="host">Hosts</option></select></label>
+</form>
+
+<section class="tablebox" aria-live="polite">
+    <table>
+    <caption id="cap">ID submissions</caption>
+    <thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">ID type</th><th scope="col">Submitted</th><th scope="col">Status</th><th scope="col"><span class="sr">Action</span></th></tr></thead>
+    <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" class="hint" style="padding:1rem" hidden>No submissions match. New registrations will appear here.</p>
+</section>
+</main>
+
+<template id="rowT">
+<tr><th scope="row" data-c="name"></th><td data-c="role"></td><td data-c="type"></td>
+    <td><time data-c="time"></time></td><td><span class="badge" data-c="status"></span></td>
+    <td><button class="btn alt" type="button" data-c="open">Review</button></td></tr>
+</template>
+
+<dialog id="dlg" aria-labelledby="dt">
+<form method="dialog" id="rv">
+    <h2 id="dt">Review ID</h2>
+    <dl id="info"></dl>
+    <figure><img id="pic" alt="Submitted ID photo" loading="lazy"><figcaption>ID photo submitted by the user</figcaption></figure>
+    <label>Reason (required when rejecting)
+    <textarea id="why" rows="3" maxlength="200" placeholder="e.g. The ID number is not readable in the photo."></textarea></label>
+    <p class="err" id="e" role="alert"></p>
+    <div class="seg">
+    <button class="btn" type="button" id="ok">Approve ID</button>
+    <button class="btn bad" type="button" id="no">Reject ID</button>
+    <button class="btn alt" value="close">Close</button>
+    </div>
+</form>
+</dialog>
+
+<footer>SWEG 3109 | Group 4 | Frontend prototype using browser storage</footer>
+<output id="toast" class="toast" role="status" aria-live="polite"></output>
+</body>
+</html>

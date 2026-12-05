@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sign in to the Online Accommodation Booking Website as a guest, host or administrator.">
+<meta name="theme-color" content="#1f4d3a">
+<title>Sign in | Online Accommodation Booking</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="split">
+<aside class="brand">
+    <a class="logo" href="index.html">Online Accommodation Booking</a>
+    <svg viewBox="0 0 200 150" role="img" aria-labelledby="art"><title id="art">Illustration of a house with a key</title><path d="M20 75 100 15l80 60v65H20z" fill="#2c6a50"/><path d="M10 78 100 8l90 70" fill="none" stroke="#d9962b" stroke-width="8" stroke-linecap="round"/><rect x="80" y="90" width="40" height="50" rx="4" fill="#163a2b"/><circle cx="112" cy="116" r="3" fill="#d9962b"/><rect x="40" y="85" width="28" height="24" rx="3" fill="#cfe0d6"/><rect x="132" y="85" width="28" height="24" rx="3" fill="#cfe0d6"/></svg>
+    <p>Find and rent entire houses and villas, or manage your own listings, in one place.</p>
+</aside>
+
+<main class="panel">
+    <section class="card" aria-labelledby="t">
+    <header><h1 id="t">Sign in</h1><p class="hint">Welcome back. Choose your role and enter your details.</p></header>
+    <noscript><p class="err">JavaScript is required to sign in.</p></noscript>
+
+    <form id="f" novalidate autocomplete="on">
+        <fieldset>
+        <legend>I am a</legend>
+        <div class="seg" role="radiogroup">
+            <label><input type="radio" name="role" value="guest" checked> Guest</label>
+            <label><input type="radio" name="role" value="host"> Host</label>
+            <label><input type="radio" name="role" value="admin"> Administrator</label>
+        </div>
+        </fieldset>
+
+        <label>Email
+        <input type="email" id="email" name="email" required autofocus autocomplete="username" inputmode="email" placeholder="name@example.com" maxlength="80">
+        <span class="err" data-for="email"></span>
+        </label>
+
+        <label>Password
+        <input type="password" id="pass" name="pass" required minlength="8" maxlength="64" autocomplete="current-password" placeholder="At least 8 characters">
+        <span class="err" data-for="pass"></span>
+        </label>
+
+        <label class="choice"><input type="checkbox" id="show"> Show password</label>
+        <label class="choice"><input type="checkbox" id="remember" name="remember"> Remember my email on this device</label>
+
+        <p class="err" id="formErr" role="alert"></p>
+        <button class="btn" type="submit">Sign in</button>
+        <p>New here? <a href="register.html">Create an account</a></p>
+    </form>
+
+    <details>
+        <summary>Demo administrator account</summary>
+        <p>Email <code>admin@booking.et</code><br>Password <code>Admin@123</code></p>
+    </details>
+    </section>
+</main>
+</div>
+<output id="toast" class="toast" role="status" aria-live="polite"></output>
+</body>
+</html>
